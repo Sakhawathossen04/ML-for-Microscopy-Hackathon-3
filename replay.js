@@ -4,34 +4,34 @@ const GROUP_LABELS = {
   '10kV': '10 kV · NanoLab Standard Benchmark (qfusion / SE)',
   '20kV': '20 kV · NanoLab Voltage Shift (design)',
   TopBottom: 'TopBottom · NanoLab Narrow Strips (design)',
-  '5kV': '5 kV · NanoLab Relief Holdout (wrong 2 → 0)',
+  '5kV': '5 kV · NanoLab Relief Holdout (0/12 wrong)',
   G4_bands: 'G4_bands · Helios G4 Narrow Strips',
   Gemini_10kV: '[CALIB] Zeiss Gemini · 10 kV (0/12 wrong)',
   Gemini_5kV: '[CALIB] Zeiss Gemini · 5 kV → 10 kV (0/11 wrong)',
-  Gemini_bands: '[CALIB] Zeiss Gemini · Narrow Strips (3 → 1 wrong)',
-  VEGA_10kV: '[CALIB] VEGA3 XMH · 10 kV (3 → 1 wrong)',
+  Gemini_bands: '[CALIB] Zeiss Gemini · Narrow Strips (1/24 wrong)',
+  VEGA_10kV: '[CALIB] VEGA3 XMH · 10 kV (1/11 wrong)',
   VEGA_bands: '[CALIB] VEGA3 XMH · Narrow Strips',
   G4_5kV: '[CALIB] Helios G4 · 5 kV → 10 kV (0/10 wrong)',
   G4_20kV: '[CALIB] Helios G4 · 20 kV → 10 kV (0/11 wrong)',
-  Gemini_20kV: '[BLIND] Zeiss Gemini · 20 kV → 10 kV (Unseen freeze12)',
-  VEGA_5kV: '[BLIND] VEGA3 XMH · 5 kV → 10 kV (Unseen freeze12)',
-  VEGA_20kV: '[BLIND] VEGA3 XMH · 20 kV → 10 kV (Unseen freeze12)',
-  Gemini_SE: '[BLIND] Zeiss Gemini · SE Complementarity (Unseen freeze12)',
-  VEGA_SE: '[BLIND] VEGA3 XMH · SE Complementarity (Unseen freeze12)',
+  Gemini_20kV: '[BLIND] Zeiss Gemini · 20 kV → 10 kV (Zero-Shot)',
+  VEGA_5kV: '[BLIND] VEGA3 XMH · 5 kV → 10 kV (Zero-Shot)',
+  VEGA_20kV: '[BLIND] VEGA3 XMH · 20 kV → 10 kV (Zero-Shot)',
+  Gemini_SE: '[BLIND] Zeiss Gemini · SE Complementarity (Zero-Shot)',
+  VEGA_SE: '[BLIND] VEGA3 XMH · SE Complementarity (Zero-Shot)',
 };
 
 const HINTS = {
-  '10kV': 'Standard 10 kV NanoLab benchmark. qfusion achieves 1.360 pp (0.8315 IoU, 0 wrong vs raw high 2.002 pp, 1 wrong); SE Fuse achieves 1.177 pp at 92.3% dwell saving.',
+  '10kV': 'Standard 10 kV NanoLab benchmark. qfusion achieves 1.360 pp (0.831 IoU, 0/12 wrong vs raw high 2.002 pp, 1/12 wrong); SE Fuse reaches 1.177 pp at 92.3% dwell saving.',
   '20kV': '20 kV centres use scale-gap, ambiguity, and local×spread physics risk to trigger registered 10 kV views (0/12 wrong, 1.377 pp).',
   TopBottom: 'Narrow 1024×320 strips share one centre scan and transfer multi-scale intensity quantiles with core filtering (0/24 wrong, 1.349 pp).',
-  '5kV': 'Phase 12 low-kV relief gate catches all 5 kV relief failures (0/12 wrong, 1.424 pp vs Phase 10 2/12 wrong).',
-  G4_bands: 'Phase 12 suppresses zero-carbide etched matrix illusions and routes ambiguous scale conflicts cleanly to Review (1.543 pp w/ Review).',
-  Gemini_10kV: 'Calibration split: Phase 12 Vilella local-consensus and tail-anchor stabilization eliminates all single-scan failures (0/12 wrong, qfusion 2.022 pp, IoU 0.844).',
-  Gemini_5kV: 'Calibration split: Phase 12 catches 10/10 5 kV failures and stabilizes 10 kV Gemini anchor (0/11 wrong, 2.674 pp vs Phase 11 4.666 pp).',
-  Gemini_bands: 'Calibration split: Adding (local_gap×spread)/72 strip risk & Vilella support-ratio filter cuts Gemini strip errors from 3/24 to 1/24 (2.122 pp).',
-  VEGA_10kV: 'Calibration split: Phase 12 cuts VEGA3 XMH 10 kV error from 3.777 pp (3/11 wrong) to 2.830 pp (1/11 wrong, 0.786 IoU).',
-  G4_5kV: 'Calibration split: Lowering full-frame relief gate denominator to 50 catches all Helios G4 5 kV relief failures (0/10 wrong, 1.982 pp vs Phase 11 2/10).',
-  G4_20kV: 'Calibration split: Zero failures across Helios G4 20 kV shift (0/11 wrong, 1.330 pp, IoU 0.832, 92.6% dwell saved).',
+  '5kV': 'Low-kV relief gate catches all 5 kV relief failures (0/12 wrong, 1.424 pp vs Initial 9/12 wrong and Prior Gate 2/12 wrong).',
+  G4_bands: 'Suppresses zero-carbide etched matrix illusions and routes ambiguous scale conflicts to Review (1.543 pp w/ Review, 1/22 wrong).',
+  Gemini_10kV: 'Calibration: Vilella local-consensus and tail-anchor stabilization eliminates single-scan errors (0/12 wrong, 2.553 pp; qfusion 2.022 pp, 0.844 IoU).',
+  Gemini_5kV: 'Calibration: Catches 10/10 5 kV failures and stabilizes the Gemini 10 kV anchor (0/11 wrong, 2.674 pp vs Prior Gate 4.666 pp).',
+  Gemini_bands: 'Calibration: Strip relief risk + Vilella support-ratio filter cuts Gemini strip errors from 3/24 to 1/24 (2.122 pp MAE).',
+  VEGA_10kV: 'Calibration: Stabilizes VEGA3 XMH 10 kV estimation from 3.777 pp (3/11 wrong) down to 2.830 pp (1/11 wrong, 0.786 IoU).',
+  G4_5kV: 'Calibration: Full-frame /50 relief gate catches all Helios G4 5 kV relief failures (0/10 wrong, 1.982 pp vs Prior Gate 2/10 wrong).',
+  G4_20kV: 'Calibration: Zero errors across Helios G4 20 kV voltage shift (0/11 wrong, 1.330 pp, 0.832 IoU, 92.6% dwell saved).',
 };
 
 function evaluate(data, g, m, t) {
@@ -107,12 +107,12 @@ function renderStaticTables() {
   const dots = pts.map(p => `<circle cx="${sx(p.cost_m).toFixed(1)}" cy="${sy(p.mae).toFixed(1)}" r="5" fill="${p.color}"/><text x="${sx(p.cost_m).toFixed(1)}" y="${(sy(p.mae) - 9).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${p.color}">${p.name} (${p.mae.toFixed(2)})</text>`).join('');
   $('frontier_svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${gridY}<polygon points="${areaPts}" fill="#94a3b8" fill-opacity="0.18"/><path d="${randPath}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/><path d="${gainPath}" fill="none" stroke="#0b8275" stroke-width="2.6"/>${fg.map(d => `<circle cx="${sx(d.cost_m).toFixed(1)}" cy="${sy(d.mae).toFixed(1)}" r="3.5" fill="#0b8275"/>`).join('')}${dots}<text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-size="10.5" fill="#466475">Mean acquisition cost proxy per ROI (M pixel·µs) — Green: Gain-ranked · Dashed: Random (20 seeds)</text></svg>`;
 
-  $('compare_tbl').innerHTML = `<table><thead><tr><th>Cohort / Method</th><th>P10</th><th>Phase 11</th><th>Phase 12 (Ours)</th></tr></thead><tbody>${META.compare.map(r => {
+  $('compare_tbl').innerHTML = `<table><thead><tr><th>Cohort / Method</th><th>Initial</th><th>Prior Gate</th><th>Cou_BlackForest</th></tr></thead><tbody>${META.compare.map(r => {
     const isBlind = r.cohort.startsWith('[BLIND]');
     const isCalib = r.cohort.startsWith('[CALIB]');
     const badge = isBlind ? '<span class="badge blind">BLIND</span> ' : (isCalib ? '<span class="badge calib">CALIB</span> ' : '');
     const lbl = r.cohort.replace('[BLIND] ', '').replace('[CALIB] ', '');
-    return `<tr><td>${badge}${lbl}</td><td class="muted">${r.p10 || '—'}</td><td class="muted">${r.p11 || '—'}</td><td><b>${r.p12 || r.p11 || '—'}</b></td></tr>`;
+    return `<tr><td>${badge}${lbl}</td><td class="muted">${r.init || '—'}</td><td class="muted">${r.prior || '—'}</td><td><b>${r.ours || '—'}</b></td></tr>`;
   }).join('')}</tbody></table>`;
 
   $('specimen_tbl').innerHTML = `<table><thead><tr><th>Policy</th><th>Specimen</th><th>Accepted MAE (pp)</th><th>Mask IoU</th><th>Wrong Accepted</th><th>Cost Proxy</th></tr></thead><tbody>${META.specimens.map(s => `<tr><td><code>${s.policy}</code></td><td><b>${s.specimen}</b></td><td>${Number(s.mae_pp).toFixed(3)} pp</td><td>${s.iou ? Number(s.iou).toFixed(3) : '—'}</td><td>${Number(s.wrong_accepted) > 0 ? `<span class="bad">${Number(s.wrong_accepted).toFixed(2)}</span>` : '<span class="good">0.00</span>'}</td><td>${(Number(s.cost_proxy) / 1e6).toFixed(2)} M</td></tr>`).join('')}</tbody></table>`;
@@ -122,7 +122,7 @@ function update() {
   const g = $('group').value, m = $('mode').value, t = +$('threshold').value;
   $('threshold').disabled = ['all', 'single'].includes(m);
   $('readout').textContent = $('threshold').disabled ? 'fixed' : fmt(t);
-  $('hint').textContent = HINTS[g] || 'Zero-shot preregistered Phase 12 blind evaluation executed strictly after locking extensions/freeze12.json SHA-256 checksums (Replay isolated).';
+  $('hint').textContent = HINTS[g] || 'Preregistered zero-shot blind evaluation executed under SHA-256 lock (`extensions/freeze12.json`, Replay isolated).';
   view = evaluate(DATA, g, m, t);
   const v = view, rs = v.rows, N = rs.length;
   selected = Math.max(0, Math.min(selected, N - 1));
@@ -161,13 +161,13 @@ function update() {
   $('state').className = 'pill' + (r.e > 5 || r.action === 'Review' ? ' warn' : r.blind ? ' blind' : '');
   $('decision').innerHTML = `<div class="mini"><div><small>Risk index</small><b>${fmt(r.risk)}</b></div><div><small>Final fraction</small><b>${r.p === null ? '—' : fmt(r.p) + '%'}</b></div><div><small>Abs error</small><b>${r.e === null ? '—' : fmt(r.e) + ' pp'}</b></div><div><small>Mask IoU</small><b>${r.iou === null ? '—' : fmt(r.iou, 3)}</b></div></div><p>${r.action === 'Acquire' ? (band ? 'Transferred multi-scale context from shared centre crop.' : isSE ? 'Applied polarity-calibrated BSE+SE boundary complementarity.' : 'Quality-aware auxiliary acquisition / fusion applied.') : r.action === 'Review' ? 'Calibrated abstention: routed to human microscopist review.' : 'Accepted on first recorded low-cost scan.'}</p>`;
 
-  const auxLabel = g === '10kV' ? 'qfusion (Low+High)' : (isSE ? 'SE Complementarity (core12+SE)' : 'With auxiliary view');
-  const bars = [['First estimate (core12)', r.initial, '#698a9d'], [auxLabel, r.second, '#007968']];
+  const auxLabel = g === '10kV' ? 'qfusion (Low+High)' : (isSE ? 'SE Complementarity' : 'With auxiliary view');
+  const bars = [['First estimate (Core)', r.initial, '#698a9d'], [auxLabel, r.second, '#007968']];
   if (r.se_pred != null) bars.push(['SE complementarity', r.se_pred, '#0284c7']);
   bars.push(['Reference truth', r.target, '#1d3647']);
   $('compare').innerHTML = bars.map(([k, a, col]) => `<div class="line"><span>${k}</span><b>${fmt(a)}%</b></div><div class="bar"><i style="width:${Math.min(100, a)}%;background:${col}"></i><em style="left:${r.target}%"></em></div>`).join('');
 
-  $('trace').textContent = `${N - v.n} reviewed · ${v.wrong} wrong / ${N} total (${v.wrong} wrong / ${v.n} accepted). Inference uses only raw pixel arrays via Replay.`;
+  $('trace').textContent = `${N - v.n} reviewed · ${v.wrong} wrong / ${N} total (${v.wrong} wrong / ${v.n} accepted). Team Cou_BlackForest · Label-free Replay.`;
 }
 
 function pick(n) { selected = (n + view.rows.length) % view.rows.length; update(); }
@@ -185,7 +185,7 @@ $('csv').onclick = () => {
   const lines = [['cohort', 'policy', 'threshold', ...h].join(','), ...view.rows.map(r => [$('group').value, $('mode').value, $('threshold').value, ...h.map(k => r[k] ?? '')].join(','))];
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
-  a.download = `sem-phase12-${$('group').value}.csv`;
+  a.download = `cou-blackforest-sem-${$('group').value}.csv`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 };

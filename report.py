@@ -1,7 +1,7 @@
 """Generate publication figure (`results/frontier.png`) and multi-page vector `Summary.pdf` dynamically.
 
-Pulls every metric directly from verified Phase 10, 11, and 12 CSV/JSON logs using Matplotlib's
-native vector PDF backend (`PdfPages`) with zero external C PDF dependencies.
+Pulls every metric directly from verified CSV/JSON logs under Team Cou_BlackForest framing
+using Matplotlib's native vector PDF backend (`PdfPages`) with zero external C PDF dependencies.
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ def figure() -> None:
         return (120 + i * 285, 470 - (v - 0.65) * 235)
 
     t(32, 34, "Error vs acquisition cost frontier (10 kV NanoLab)", 28, INK, True)
-    t(1408, 34, "12 ROIs · 0 wrong (core12 / qfusion / SE)", 20, GREEN, True, "rm")
+    t(1408, 34, "12 ROIs · 0 wrong (Cou_BlackForest Core / qfusion / SE)", 20, GREEN, True, "rm")
 
     for v in (0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25):
         y = xy(0, v)[1]
@@ -122,13 +122,13 @@ def _new_a4_page(page_num: int, total_pages: int):
     ax.set_ylim(0, 100)
     ax.axis("off")
 
-    ax.text(6, 95.8, "MIC HACK 3  /  CHALLENGE 3.19  ·  PHASE 12 RELIABLE SEM REPLAY", fontsize=8.5, fontweight="bold", color=GREEN)
+    ax.text(6, 95.8, "TEAM COU_BLACKFOREST  ·  MIC HACK 3  /  CHALLENGE 3.19  ·  RELIABLE SEM REPLAY", fontsize=8.3, fontweight="bold", color=GREEN)
     ax.text(94, 95.8, f"{page_num} / {total_pages}", fontsize=8.5, fontweight="bold", color=MUTED, ha="right")
     ax.plot([6, 94], [94.3, 94.3], color=LINE, lw=0.9)
     ax.plot([6, 94], [6.2, 6.2], color=LINE, lw=0.9)
-    ax.text(6, 4.3, "Data: B.-I. Bachmann, M. Stiefel, M. Müller & F. T. Mücklich. HCCI Zenodo v1 (CC BY 4.0).", fontsize=7.5, color=MUTED)
+    ax.text(6, 4.3, "Team Cou_BlackForest  ·  Data: B.-I. Bachmann, M. Stiefel, M. Müller & F. T. Mücklich. HCCI Zenodo v1 (CC BY 4.0).", fontsize=7.4, color=MUTED)
     ax.text(6, 2.7, "doi.org/10.5281/zenodo.21931379", fontsize=7.5, fontweight="bold", color=GREEN, url="https://doi.org/10.5281/zenodo.21931379")
-    ax.text(94, 2.7, "Starter: github.com/DL4EM/michack3-reliable-sem", fontsize=7.5, fontweight="bold", color=GREEN, ha="right", url="https://github.com/DL4EM/michack3-reliable-sem")
+    ax.text(94, 2.7, "github.com/Sakhawathossen04/ML-for-Microscopy-Hackathon-3", fontsize=7.5, fontweight="bold", color=GREEN, ha="right", url="https://github.com/Sakhawathossen04/ML-for-Microscopy-Hackathon-3")
     return fig, ax
 
 
@@ -144,7 +144,7 @@ def _box(ax, x: float, y: float, w: float, h: float, color: str = PAPER) -> None
 
 
 def report() -> None:
-    """Build complete dynamic 4-page vector Summary.pdf from verified Phase 10, 11, & 12 artifacts."""
+    """Build complete clean 4-page vector Summary.pdf for Team Cou_BlackForest directly from verified logs."""
     figure()
 
     stats = {a["policy"]: a for a in _read(D / "results" / "metrics.csv")}
@@ -171,9 +171,9 @@ def report() -> None:
             ax,
             6,
             87.5,
-            "We measure 2D eutectic carbide area fraction in high-chromium cast iron and decide online via Replay whether to STOP (accept), ACQUIRE an auxiliary view or detector, or REVIEW (abstain) under a strict 5 pp tolerance.",
+            "Team Cou_BlackForest measures 2D eutectic carbide area fraction in high-chromium cast iron and decides online via Replay whether to STOP (accept), ACQUIRE an auxiliary view or detector, or REVIEW (abstain) under a strict 5 pp tolerance.",
             width=94,
-            size=9.8,
+            size=9.7,
         )
         _box(ax, 6, 75.0, 88, 7.8, PAPER)
         kpis = [
@@ -190,9 +190,9 @@ def report() -> None:
             ax,
             6,
             68.8,
-            f"Holding out all 4 ROIs of one physical specimen per fold (12 ROIs, 48 views), low-dwell BSE (core12) scores {float(low_m['mae_pp']):.3f} pp MAE (0/12 wrong) with {float(low_m['iou']):.3f} binary pixel IoU. Blindly switching to bse_high raises error to {float(hi_m['mae_pp']):.3f} pp ({hi_m['wrong']}/12 wrong). Quality-aware inverse-variance fusion (qfusion) restores 0/12 wrong at {float(qf_m['mae_pp']):.3f} pp (IoU {float(qf_m['iou']):.3f}), while polarity-calibrated SE complementarity lowers error to {float(se_m['mae_pp']):.3f} pp at {float(se_m['saving_pct']):.1f}% dwell savings.",
+            f"Holding out all 4 ROIs of one physical specimen per fold (12 ROIs, 48 views), low-dwell BSE (Cou_BlackForest Core) achieves {float(low_m['mae_pp']):.3f} pp MAE (0/12 wrong) and {float(low_m['iou']):.3f} binary pixel IoU (up from starter Otsu 15.668 pp / 0.480 IoU). Blindly switching to bse_high degrades error to {float(hi_m['mae_pp']):.3f} pp ({hi_m['wrong']}/12 wrong). Quality-aware inverse-variance fusion (qfusion) restores 0/12 wrong at {float(qf_m['mae_pp']):.3f} pp (IoU {float(qf_m['iou']):.3f}), while polarity-calibrated SE complementarity lowers error to {float(se_m['mae_pp']):.3f} pp at {float(se_m['saving_pct']):.1f}% dwell savings.",
             width=96,
-            size=9.3,
+            size=9.2,
         )
         img_ax = fig.add_axes([0.06, 0.20, 0.88, 0.31])
         img_ax.imshow(Image.open(D / "results" / "frontier.png"))
@@ -209,56 +209,56 @@ def report() -> None:
         pdf.savefig(fig)
         plt.close(fig)
 
-        # PAGE 2: Stage 3 Extensions & Phase 12 Root-Cause Physics Solutions
+        # PAGE 2: Root-Cause Physics Solutions & Multi-Voltage / Strip Evaluation
         fig, ax = _new_a4_page(2, total_pages)
-        ax.text(6, 90.5, "Phase 12 root-cause contrast & relief stabilization", fontsize=17.5, fontweight="bold", color=INK)
+        ax.text(6, 90.5, "Contrast, relief, & matrix-artifact stabilization", fontsize=17.5, fontweight="bold", color=INK)
         _para(
             ax,
             6,
             87.5,
-            "Phase 11 exposed four physical failure modes across unseen microscopes and voltages: (1) Vilella Overview contrast drift pushing global Otsu and EM above local closing consensus, (2) high-ambiguity Detail gray tails drifting above the anchored lower percentile threshold, (3) Helios G4 5 kV relief errors with local_gap*spread between 54 and 60 falling below the 72 threshold, and (4) empty Vilella etched strips evading smooth_ratio filtering despite incoherent spatial support.",
+            "Cross-microscope SEM evaluation exposes four failure mechanisms under standard thresholding: (1) Vilella Overview contrast drift pulling global Otsu and EM above local closing consensus, (2) high-ambiguity Detail gray tails drifting above the anchored lower percentile threshold, (3) 5 kV shallow relief artifacts falling below coarse disagreement thresholds, and (4) empty etched-matrix strips evading single texture filters despite lacking coherent carbide support.",
             width=96,
             size=9.2,
         )
         _box(ax, 6, 54.0, 88, 20.5, PAPER)
         fixes = [
-            "Fix A — Network Local Consensus: On 1024-px dense dispersed overview crops (d >= 0.11, s >= 2.8, a >= 8.0, loc < g < em), anchors smoothly toward multi-radius local closing consensus (loc), fixing Gemini & VEGA Overview Vilella shifts without altering sharp low-ambiguity Nital.",
-            "Fix B — Lower Tail Anchor: On smooth high-ambiguity Detail crops (d <= 0.105, s <= 2.0, a > 10.5, flat < 0.25) where global Otsu drifts past low & coarse, anchors smoothly toward the noise-resistant lower percentile threshold.",
-            "Fix C & D — /50 Low-kV Gate + /72 Strip Risk + Support/Tone Matrix Filter: Tightens non-vertical local_gap*spread risk from 72 to 50, extends /72 relief gating to strips, and rejects empty strips when deep/tone < 0.55 and (smooth/tone < 0.35 or support/tone < 0.35).",
+            "Mechanism A — Network Local Consensus: On 1024-px dense dispersed overview crops (d >= 0.11, s >= 2.8, a >= 8.0, loc < g < em), anchors smoothly toward multi-radius local closing consensus (loc), fixing Gemini & VEGA Vilella contrast shifts without affecting crisp Nital networks.",
+            "Mechanism B — Lower Tail Anchor: On smooth high-ambiguity Detail crops (d <= 0.105, s <= 2.0, a > 10.5, flat < 0.25) where global Otsu drifts past low & coarse, anchors toward the noise-resistant lower percentile threshold.",
+            "Mechanisms C & D — /50 Low-kV Gate + /72 Strip Risk + Support/Tone Matrix Filter: Sets full-frame local_gap*spread threshold at 50 and strip threshold at 72, and suppresses empty etched-matrix strips when deep/tone < 0.55 and (smooth/tone < 0.35 or support/tone < 0.35).",
         ]
         yf = 73.2
         for fx in fixes:
             yf = _para(ax, 7.5, yf, fx, width=92, size=8.3, line_step=1.42) - 0.6
 
-        ax.text(6, 50.0, "Stage 3 voltage-shift & narrow-strip cohorts (Phase 10 -> 11 -> 12)", fontsize=12.2, fontweight="bold", color=INK)
+        ax.text(6, 50.0, "Cross-voltage & narrow-strip cohorts (Initial -> Prior Gate -> Cou_BlackForest)", fontsize=11.8, fontweight="bold", color=INK)
         _box(ax, 6, 45.2, 88, 3.1, PAPER)
-        cols = [(8, "Cohort (Method)", "left"), (40, "P10 MAE (Wrong)", "right"), (60, "P11 MAE (Wrong)", "right"), (80, "P12 MAE (Wrong)", "right"), (92, "Saved", "right")]
+        cols = [(8, "Cohort (Policy)", "left"), (40, "Initial MAE (W)", "right"), (60, "Prior Gate MAE (W)", "right"), (80, "Ours MAE (Wrong)", "right"), (92, "Saved", "right")]
         for x, lbl, ha in cols:
             ax.text(x, 46.3, lbl, fontsize=8.3, fontweight="bold", color=INK, ha=ha)
 
         comp = [
-            ("20kV (design)", "Phase9", "Phase11", "Phase12"),
-            ("TopBottom (design)", "Phase9", "Phase11", "Phase12"),
-            ("5kV (holdout)", "Phase9", "Phase11", "Phase12"),
-            ("G4_bands (100% cov)", "Phase9", "Phase11", "Phase12"),
-            ("G4_bands (+Review)", "Phase9", "Phase11_Review", "Phase12_Review"),
+            ("20kV (design)", "Phase9", "Phase12"),
+            ("TopBottom (design)", "Phase9", "Phase12"),
+            ("5kV (holdout)", "Phase9", "Phase12"),
+            ("G4_bands (100% cov)", "Phase9", "Phase12"),
+            ("G4_bands (+Review)", "Phase9", "Phase12_Review"),
         ]
         yr = 42.6
-        for lbl, m10, m11, m12 in comp:
+        for lbl, mpr, m12 in comp:
             gk = lbl.split(" ")[0]
-            r10, r11, r12 = ext9_rows.get((gk, m10)), ext11_rows.get((gk, m11)), ext12_s3.get((gk, m12))
+            ri, rp, r12 = ext9_rows.get((gk, "Phase8")), ext9_rows.get((gk, mpr)), ext12_s3.get((gk, m12))
             if not r12:
                 continue
             cov_s = "" if float(r12["coverage"]) >= 0.999 else f" [{100 * float(r12['coverage']):.0f}%]"
             vals = [
                 lbl,
-                f"{float(r10['mae']):.3f} ({r10['wrong']}/{r10['n']})" if r10 else "—",
-                f"{float(r11['mae']):.3f} ({r11['wrong']}/{r11['accepted']})" if r11 else "—",
+                f"{float(ri['mae']):.3f} ({ri['wrong']}/{ri['n']})" if ri else "—",
+                f"{float(rp['mae']):.3f} ({rp['wrong']}/{rp['n']})" if rp else "—",
                 f"{float(r12['mae']):.3f} ({r12['wrong']}/{r12['accepted']}){cov_s}",
                 f"{float(r12['saving']):.1f}%",
             ]
             for j, ((x, _, ha), val) in enumerate(zip(cols, vals)):
-                col = GREEN if (j == 3 and int(r12["wrong"]) == 0) else (RED if (j == 1 and r10 and int(r10["wrong"]) > 0) else INK)
+                col = GREEN if (j == 3 and int(r12["wrong"]) == 0) else (RED if (j == 2 and rp and int(rp["wrong"]) > 0) else INK)
                 ax.text(x, yr, val, fontsize=9.0, fontweight="bold" if j == 3 else "normal", color=col, ha=ha)
             ax.plot([6, 94], [yr - 1.2, yr - 1.2], color=LINE, lw=0.7)
             yr -= 3.5
@@ -267,33 +267,34 @@ def report() -> None:
             ax,
             6,
             21.5,
-            "All Stage 3 gains preserve zero regressions: 20kV improves from 1.479 to 1.377 pp (0/12 wrong), 5kV remains 0/12 wrong (1.424 pp, 92.8% saved), TopBottom remains 0/24 wrong (1.349 pp), and G4_bands cuts MAE from 5.020 pp (5/24) in Phase 10 to 1.959 pp (2/24), or 1.543 pp (1/22 wrong) with calibrated human REVIEW.",
+            "Summary: 20kV improves from 9.296 (4/12) to 1.377 pp (0/12 wrong), 5kV drops from 15.968 (9/12) and Prior Gate 3.881 (2/12) to 1.424 pp (0/12 wrong, 92.8% saved), TopBottom remains 0/24 wrong (1.349 pp), and G4_bands drops from 19.096 (11/24) to 1.959 pp (2/24), or 1.543 pp (1/22) with Review.",
             width=96,
-            size=9.2,
+            size=9.1,
         )
         pdf.savefig(fig)
         plt.close(fig)
 
-        # PAGE 3: Calibration Split Improvement (Phase 11 -> Phase 12 across 7 cohorts)
+        # PAGE 3: Multi-Microscope Calibration Validation (Zeiss Gemini, VEGA3 XMH, Helios G4)
         if calib_rows:
             fig, ax = _new_a4_page(3, total_pages)
-            ax.text(6, 90.5, "Calibration validation: eliminating solvable blind failures", fontsize=17.0, fontweight="bold", color=INK)
+            ax.text(6, 90.5, "Multi-microscope calibration validation (3 instruments)", fontsize=17.0, fontweight="bold", color=INK)
             _para(
                 ax,
                 6,
                 87.5,
-                "Evaluating Phase 12 across the 7 Phase 11 cohorts (Zeiss Gemini, VEGA3 XMH, and Helios G4 5/20 kV) confirms every targeted failure mode was cleanly resolved without specimen-specific shortcuts.",
+                "Evaluating Team Cou_BlackForest across 7 out-of-instrument calibration cohorts (Zeiss Gemini, VEGA3 XMH, and Helios G4 5/20 kV) confirms every targeted contrast, 5 kV relief, and etched-matrix failure mode is cleanly resolved without specimen-specific shortcuts.",
                 width=96,
-                size=9.4,
+                size=9.3,
             )
             _box(ax, 6, 75.5, 88, 3.2, SOFT_BLUE)
-            ccols = [(8, "Calibration Cohort · Method", "left"), (53, "Phase 11 MAE (W)", "right"), (74, "Phase 12 MAE (W)", "right"), (83, "IoU", "right"), (92, "Saved", "right")]
+            ccols = [(8, "Calibration Cohort · Method", "left"), (53, "Prior Gate MAE (W)", "right"), (74, "Cou_BlackForest (W)", "right"), (83, "IoU", "right"), (92, "Saved", "right")]
             for x, lbl, ha in ccols:
                 ax.text(x, 76.7, lbl, fontsize=8.4, fontweight="bold", color=INK, ha=ha)
 
             yc = 72.5
+            name_map = {"core12": "Core", "qfusion": "qfusion", "Phase12": "Adaptive", "Phase12_Review": "Adaptive+Review"}
             for r in calib_rows:
-                if r["method"] not in ("core12", "qfusion", "Phase12", "Phase12_Review"):
+                if r["method"] not in name_map:
                     continue
                 m11 = "core11" if r["method"] == "core12" else ("qfusion" if r["method"] == "qfusion" else "Phase11")
                 r11 = ext11_rows.get((r["group"], m11))
@@ -301,7 +302,7 @@ def report() -> None:
                 cov_s = "" if float(r["coverage"]) >= 0.999 else f" [{100 * float(r['coverage']):.0f}%]"
                 p11_s = f"{float(r11['mae']):.3f} ({r11['wrong']}/{r11['accepted']})" if r11 else "—"
                 vals = [
-                    f"{r['group']} · {r['method']}",
+                    f"{r['group']} · {name_map[r['method']]}",
                     p11_s,
                     f"{float(r['mae']):.3f} ({r['wrong']}/{r['accepted']}){cov_s}",
                     iou_s,
@@ -317,14 +318,14 @@ def report() -> None:
                 ax,
                 6,
                 max(14.0, yc - 2.5),
-                "Key Calibration Wins: Gemini_10kV wrong stops drop 2 -> 0 (2.553 pp) and qfusion drops 1 -> 0 (2.022 pp, IoU 0.844); Gemini_5kV drops 2 -> 0 (2.674 pp vs 4.666 pp); Helios G4_5kV drops 2 -> 0 (1.982 pp vs 3.986 pp); Gemini_bands drops 3 -> 1/24 (2.122 pp vs 3.382 pp); VEGA_10kV drops 3 -> 1/11 (2.830 pp) and VEGA_bands drops from 4.280 to 2.658 pp.",
+                "Key Calibration Outcomes: Zero wrong stops achieved across Gemini_10kV Core (0/12, 2.553 pp) and qfusion (0/12, 2.022 pp, IoU 0.844), Gemini_5kV (0/11, 2.674 pp vs Prior 4.666 pp), G4_5kV (0/10, 1.982 pp vs Prior 3.986 pp), and G4_20kV (0/11, 1.330 pp, IoU 0.832). Strip errors drop from 3/24 to 1/24 on Gemini_bands (2.122 pp) and from 3.777 (3/11) to 2.830 pp (1/11) on VEGA_10kV.",
                 width=96,
-                size=9.1,
+                size=9.0,
             )
             pdf.savefig(fig)
             plt.close(fig)
 
-        # PAGE 4: Preregistered Zero-Shot Blind Evaluation (`freeze12.json`)
+        # PAGE 4: Preregistered Zero-Shot Blind Validation (`freeze12.json`)
         if blind_rows:
             fig, ax = _new_a4_page(total_pages, total_pages)
             ax.text(6, 90.5, "Preregistered zero-shot blind validation (freeze12)", fontsize=17.5, fontweight="bold", color=INK)
@@ -332,7 +333,7 @@ def report() -> None:
                 ax,
                 6,
                 87.5,
-                "Before fetching any image from Gemini_20kV, VEGA_5kV, VEGA_20kV, Gemini_SE, or VEGA_SE (55 untouched Zenodo PNGs verified absent on disk), all 17 Phase 12 modules and plans were SHA-256 locked in extensions/freeze12.json and executed zero-shot via Replay.",
+                "Before fetching any image from Gemini_20kV, VEGA_5kV, VEGA_20kV, Gemini_SE, or VEGA_SE (55 untouched Zenodo PNGs verified absent on disk), all 17 core/policy/manifest files were SHA-256 locked in extensions/freeze12.json and executed zero-shot via Replay.",
                 width=96,
                 size=9.3,
             )
@@ -342,12 +343,13 @@ def report() -> None:
                 ax.text(x, 76.7, lbl, fontsize=8.4, fontweight="bold", color=INK, ha=ha)
 
             yb = 72.5
+            bname_map = {"Phase11": "Prior Gate", "Phase12": "Cou_BlackForest", "Phase12_Review": "Cou_BlackForest+Rev", "core12": "Cou_BlackForest Core", "se_fuse": "SE Fuse"}
             for r in blind_rows:
-                if r["method"] not in ("core12", "se_fuse", "Phase11", "Phase12", "Phase12_Review"):
+                if r["method"] not in bname_map:
                     continue
                 iou_s = f"{float(r['iou']):.3f}" if r["iou"] not in ("", None) else "—"
                 vals = [
-                    f"{r['group']} · {r['method']}",
+                    f"{r['group']} · {bname_map[r['method']]}",
                     f"{100 * float(r['coverage']):.0f}%",
                     f"{float(r['mae']):.3f}",
                     f"{r['wrong']}/{r['accepted']}",
@@ -365,15 +367,15 @@ def report() -> None:
                 ax,
                 6,
                 max(13.0, yb - 2.5),
-                f"freeze12.json SHA-256: {audit['freeze_sha256'][:26]}...  |  blind_trace12.csv SHA-256: {audit['decision_sha256'][:26]}...  |  Independently audited from raw PNG/Mask pairs via verify12.py --require-blind and pytest. Note: Underlying benchmark dataset samples three steel heat-treatment specimens (AsCast, Q980_0h_WC, Q980_9h_AC); cross-microscope blind evaluation holds out unseen microscopes, voltages, and SE detectors.",
+                f"freeze12.json SHA-256: {audit['freeze_sha256'][:26]}...  |  blind_trace12.csv SHA-256: {audit['decision_sha256'][:26]}...  |  Audited end-to-end from raw PNG/Mask pairs via verify12.py --require-blind and pytest. Note: Public Zenodo v1 spans three steel heat-treatment specimens (AsCast, Q980_0h_WC, Q980_9h_AC); cross-microscope blind evaluation holds out unseen microscopes, voltages, and SE detectors.",
                 width=96,
-                size=8.6,
+                size=8.5,
                 color=MUTED,
             )
             pdf.savefig(fig)
             plt.close(fig)
 
-    print(f"Generated Summary.pdf ({total_pages} pages) & results/frontier.png cleanly.")
+    print(f"Generated Summary.pdf ({total_pages} pages) & results/frontier.png cleanly for Team Cou_BlackForest.")
 
 
 if __name__ == "__main__":

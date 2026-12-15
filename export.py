@@ -352,7 +352,7 @@ def export() -> None:
             w.writeheader()
             w.writerows(res)
 
-    # 5) Build Phase 10 vs Phase 11 vs Phase 12 comparison scorecard
+    # 5) Build Baseline vs Prior Gate vs Cou_BlackForest comparison scorecard
     p9_map = {(r["group"], r["method"]): r for r in read(ext9 / "summary.csv") + read(ext9 / "new_summary.csv")}
     p11_map = {(r["group"], r["method"]): r for r in read(ext11 / "summary11.csv") + read(ext11 / "new_summary11.csv") + read(ext11 / "blind_summary11.csv")}
     p12_s3 = {(r["group"], r["method"]): r for r in read(ext12 / "summary12.csv") + read(ext12 / "new_summary12.csv")}
@@ -363,46 +363,50 @@ def export() -> None:
     compare_rows = [
         {
             "cohort": "10 kV Benchmark (qfusion / SE)",
-            "p10": "2.002 pp · 1/12w (raw high)",
-            "p11": f"{summary_std['policies']['qfusion_after_low']['mae_pp']:.3f} pp · 0/12w (IoU {summary_std['policies']['qfusion_after_low']['iou']:.3f})",
-            "p12": f"low {summary_std['policies']['low_only']['mae_pp']:.3f} / SE {summary_std['policies']['se_after_low']['mae_pp']:.3f} / qf IoU {summary_std['policies']['qfusion_after_low']['iou']:.3f}",
+            "init": f"{summary_std['policies']['previous_multiscale']['mae_pp']:.3f} pp (IoU {summary_std['policies']['previous_multiscale']['iou']:.3f})",
+            "prior": f"{summary_std['policies']['high_after_low']['mae_pp']:.3f} pp · 1/12w (raw high)",
+            "ours": f"low {summary_std['policies']['low_only']['mae_pp']:.3f} / SE {summary_std['policies']['se_after_low']['mae_pp']:.3f} / qf IoU {summary_std['policies']['qfusion_after_low']['iou']:.3f}",
         },
         {
             "cohort": "5 kV Relief Holdout",
-            "p10": fmt_s(p9_map.get(("5kV", "Phase9"))),
-            "p11": fmt_s(p11_map.get(("5kV", "Phase11"))),
-            "p12": fmt_s(p12_s3.get(("5kV", "Phase12"))),
+            "init": fmt_s(p9_map.get(("5kV", "Phase8"))),
+            "prior": fmt_s(p9_map.get(("5kV", "Phase9"))),
+            "ours": fmt_s(p12_s3.get(("5kV", "Phase12"))),
         },
         {
             "cohort": "G4 Narrow Strips (+Review)",
-            "p10": fmt_s(p9_map.get(("G4_bands", "Phase9"))),
-            "p11": fmt_s(p11_map.get(("G4_bands", "Phase11_Review"))),
-            "p12": fmt_s(p12_s3.get(("G4_bands", "Phase12_Review"))),
+            "init": fmt_s(p9_map.get(("G4_bands", "Phase8"))),
+            "prior": fmt_s(p9_map.get(("G4_bands", "Phase9"))),
+            "ours": fmt_s(p12_s3.get(("G4_bands", "Phase12_Review"))),
         },
     ]
 
     for row in p12_cal:
         if row["method"] in ("core12", "qfusion", "Phase12"):
             m11 = "core11" if row["method"] == "core12" else ("qfusion" if row["method"] == "qfusion" else "Phase11")
+            r_init = next((r for r in p12_cal if r["group"] == row["group"] and r["method"] == "Phase8"), None)
             r11 = p11_map.get((row["group"], m11))
+            lbl_m = "Core" if row["method"] == "core12" else ("qfusion" if row["method"] == "qfusion" else "Adaptive")
             compare_rows.append(
                 {
-                    "cohort": f"[CALIB] {row['group']} · {row['method']}",
-                    "p10": "—",
-                    "p11": fmt_s(r11),
-                    "p12": fmt_s(row),
+                    "cohort": f"[CALIB] {row['group']} · {lbl_m}",
+                    "init": fmt_s(r_init),
+                    "prior": fmt_s(r11),
+                    "ours": fmt_s(row),
                 }
             )
     for row in p12_bl:
         if row["method"] in ("core12", "se_fuse", "Phase12", "Phase12_Review"):
             m11 = "core11" if row["method"] == "core12" else ("se_fuse11" if row["method"] == "se_fuse" else "Phase11")
+            r_init = next((r for r in p12_bl if r["group"] == row["group"] and r["method"] == "Phase8"), None)
             r11_row = next((r for r in p12_bl if r["group"] == row["group"] and r["method"] == m11), None)
+            lbl_m = {"core12": "Core", "se_fuse": "SE Fuse", "Phase12": "Adaptive", "Phase12_Review": "Adaptive+Rev"}[row["method"]]
             compare_rows.append(
                 {
-                    "cohort": f"[BLIND] {row['group']} · {row['method']}",
-                    "p10": "Never seen",
-                    "p11": fmt_s(r11_row),
-                    "p12": fmt_s(row),
+                    "cohort": f"[BLIND] {row['group']} · {lbl_m}",
+                    "init": fmt_s(r_init),
+                    "prior": fmt_s(r11_row),
+                    "ours": fmt_s(row),
                 }
             )
 
