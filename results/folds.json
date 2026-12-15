@@ -1,0 +1,65 @@
+[
+  {
+    "held_out": "AsCast",
+    "train": [
+      "Q980_0h_WC_Detail_Nital",
+      "Q980_0h_WC_Detail_Vilella",
+      "Q980_0h_WC_Overview_Nital",
+      "Q980_0h_WC_Overview_Vilella",
+      "Q980_9h_AC_Detail_Nital",
+      "Q980_9h_AC_Detail_Vilella",
+      "Q980_9h_AC_Overview_Nital",
+      "Q980_9h_AC_Overview_Vilella"
+    ],
+    "test": [
+      "AsCast_Detail_Nital",
+      "AsCast_Detail_Vilella",
+      "AsCast_Overview_Nital",
+      "AsCast_Overview_Vilella"
+    ],
+    "train_mean": 27.465951442718506,
+    "radius80_pp": 1.7089271545410156
+  },
+  {
+    "held_out": "Q980_0h_WC",
+    "train": [
+      "AsCast_Detail_Nital",
+      "AsCast_Detail_Vilella",
+      "AsCast_Overview_Nital",
+      "AsCast_Overview_Vilella",
+      "Q980_9h_AC_Detail_Nital",
+      "Q980_9h_AC_Detail_Vilella",
+      "Q980_9h_AC_Overview_Nital",
+      "Q980_9h_AC_Overview_Vilella"
+    ],
+    "test": [
+      "Q980_0h_WC_Detail_Nital",
+      "Q980_0h_WC_Detail_Vilella",
+      "Q980_0h_WC_Overview_Nital",
+      "Q980_0h_WC_Overview_Vilella"
+    ],
+    "train_mean": 33.897364139556885,
+    "radius80_pp": 2.461644944827526
+  },
+  {
+    "held_out": "Q980_9h_AC",
+    "train": [
+      "AsCast_Detail_Nital",
+      "AsCast_Detail_Vilella",
+      "AsCast_Overview_Nital",
+      "AsCast_Overview_Vilella",
+      "Q980_0h_WC_Detail_Nital",
+      "Q980_0h_WC_Detail_Vilella",
+      "Q980_0h_WC_Overview_Nital",
+      "Q980_0h_WC_Overview_Vilella"
+    ],
+    "test": [
+      "Q980_9h_AC_Detail_Nital",
+      "Q980_9h_AC_Detail_Vilella",
+      "Q980_9h_AC_Overview_Nital",
+      "Q980_9h_AC_Overview_Vilella"
+    ],
+    "train_mean": 38.94906044006348,
+    "radius80_pp": 2.461644944827526
+  }
+]

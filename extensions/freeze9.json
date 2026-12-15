@@ -1,0 +1,16 @@
+{
+  "primary": "Phase9",
+  "threshold": 1,
+  "tolerance_pp": 5,
+  "development": "20 kV and 10 kV NanoLab paired vertical bands",
+  "extra": "Preselected: all 12 NanoLab 5 kV centres and all 24 G4 10 kV top/bottom bands from the SAME specimens. Same 10 kV NanoLab anchors for 5 kV.",
+  "sha256": {
+    "features9.py": "0714d6ea3d9ccf130e92a4d6cd729dd7edc45651dc4c1b2a04b4977a1834c59c",
+    "policy9.py": "cdd17aa5af0fadb75a29d349855e1fd3f92f5d221d7b8743fac07c6fb4c154b2",
+    "run9.py": "5f760839cf892511d593e43077aa746d8396b9d616bba1d18939f98c1ee4b548",
+    "core8.py": "a2651d1cb29243f69e4a9846eaaa367361379d98153b536fbbdd8f5d78ab47e7",
+    "phase6.py": "502b6eb5e6b984a2a179def390932bdc650d36808934f218ca8e5f1091a7d97f",
+    "phase3.py": "53d80f65ecee8ced70ce70c6380fcb33bafc8bdb14cdfeda4ba5b6a6c452de14",
+    "run8.py": "7eafef87f13f3b7bbe2b1b7f9bd18739a71d3eadac9eef3884cc36d5c8eff8da"
+  }
+}

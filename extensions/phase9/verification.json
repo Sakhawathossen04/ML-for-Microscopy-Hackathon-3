@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "rows": 36,
+  "on_demand_scans": 49,
+  "replay_matches": true,
+  "budget_fallback": true,
+  "reference_recomputed": true,
+  "metadata_cost_checked": true
+}

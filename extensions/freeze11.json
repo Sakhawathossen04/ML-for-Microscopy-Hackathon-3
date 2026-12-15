@@ -1,0 +1,21 @@
+{
+  "primary": "Phase11",
+  "secondary": "Phase11_Review",
+  "threshold": 1.0,
+  "tolerance_pp": 5.0,
+  "design_and_holdout": "NanoLab 10kV/20kV/5kV + TopBottom + G4 10kV/bands (complete before blind fetch)",
+  "blind_targets": "Zero-shot unseen cohorts: Zeiss Gemini (10kV low+high qfusion + 24 bands + 5kV), VEGA3 XMH (10kV + 22 bands), Helios G4 (5kV + 20kV)",
+  "sha256": {
+    "../run.py": "f7443e75fea479ac9707f09e338d77478b912d1f0e036f848437943440544133",
+    "core11.py": "4938bc8966cfb0768242ea033765dea310439b0bce783f70be5bd5270757327c",
+    "features11.py": "73da6ef6db5284d83fd0178a1c60ddf052e63a52474cd15f1e3bc58a9af892cb",
+    "policy11.py": "037f456dde8f66a8a350b842312d2d12417c6b2a931cce7a9a44369c9bfe9105",
+    "run11_ext.py": "1300744844fc71079d74bf8a0b28bf00f448fdd538607fe1976fc97443046e33",
+    "phase3.py": "53d80f65ecee8ced70ce70c6380fcb33bafc8bdb14cdfeda4ba5b6a6c452de14",
+    "phase6.py": "502b6eb5e6b984a2a179def390932bdc650d36808934f218ca8e5f1091a7d97f",
+    "run8.py": "7eafef87f13f3b7bbe2b1b7f9bd18739a71d3eadac9eef3884cc36d5c8eff8da",
+    "core8.py": "a2651d1cb29243f69e4a9846eaaa367361379d98153b536fbbdd8f5d78ab47e7",
+    "policy9.py": "cdd17aa5af0fadb75a29d349855e1fd3f92f5d221d7b8743fac07c6fb4c154b2",
+    "blind_plan.json": "3462a4765f946b7807ffc3e50efb6a6e1d771b1ccbe20bcf6b5ebb1b67c1dcf3"
+  }
+}

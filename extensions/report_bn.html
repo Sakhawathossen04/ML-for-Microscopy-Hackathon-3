@@ -1,0 +1,44 @@
+<!doctype html><html lang="bn"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phase 12 · নির্ভরযোগ্য SEM পরিমাপ রিপোর্ট</title>
+<style>body{background:#eef4f4;color:#173748;font:17px/1.65 "Nirmala UI",sans-serif;margin:0}main{max-width:1100px;background:white;margin:auto;padding:4vw}header{font:700 14px Arial;color:#007569;letter-spacing:2px}h1,h2{line-height:1.35;color:#112f40}h2{margin-top:32px}p{max-width:960px}aside{background:#edf6f3;border-left:4px solid #007b67;padding:15px;margin:18px 0}aside.warn{background:#fff3e8;border-left-color:#b4512c}img{width:100%;border-radius:8px;border:1px solid #d4e1e3}table{border-collapse:collapse;width:100%;font-size:15.5px;margin:14px 0}td,th{text-align:right;border-bottom:1px solid #d4e1e3;padding:9px}td:first-child,th:first-child{text-align:left}th{background:#eaf4f2}.good{color:#007b67;font-weight:700}.bad{color:#ad4827;font-weight:700}section{overflow:auto}small{color:#486372}</style>
+<main><header>MIC HACK 3 &nbsp; / &nbsp; CHALLENGE 3.19 &nbsp; / &nbsp; PHASE 12 (ZERO-SHOT LOCKED VALIDATED REPORT)</header>
+<h1>কখন একটি SEM স্ক্যান যথেষ্ট, আর কখন ফিউশন বা পর্যালোচনা দরকার?</h1>
+<p>Phase 12-এ আমরা Phase 11-এর অবশিষ্ট ক্রস-মাইক্রোস্কোপ ও লো-ভোল্টেজ সীমাবদ্ধতাগুলো লেবেল-ফ্রি পদার্থবিজ্ঞানভিত্তিক চারটি নিয়মে সমাধান করেছি: (১) ওভারভিউ নেটওয়ার্কের লোকাল ক্লোজিং কনসেনসাস (`Fix A`), (২) মসৃণ উচ্চ-অ্যাম্বিগুইটি ডিটেইলের লোয়ার টেইল অ্যাঙ্কর (`Fix B`), (৩) ফুল-ফ্রেম `/50` ও স্ট্রিপ `/72` রিলিফ রিস্ক গেট (`Fix C`), এবং (৪) `support/tone < 0.35` ভিলেলা খালি-ম্যাট্রিক্স ফিল্টার (`Fix D`)। এরপর ৫৫টি সম্পূর্ণ আনদেখা Zenodo ছবির আগেই `freeze12.json` SHA-256 লক করে জিরো-শট ব্লাইন্ড যাচাই সম্পন্ন করা হয়েছে।</p>
+
+<aside><b>মূল অর্জন একনজরে:</b> মূল `10 kV`-তে `low_only` `1.227 pp` (`IoU 0.815`), <b>`SE Fuse` `1.177 pp` (`92.3%` সাশ্রয়)</b>, <b>`qfusion` `1.360 pp` (`IoU 0.832`, `0` ভুল)</b> অপরিবর্তিত রয়েছে। ক্যালিব্রেশনে **`Gemini_10kV` `0/12` (`2.553 pp`)**, **`Gemini qfusion` `0/12` (`2.022 pp`, `IoU 0.844`)**, **`Gemini_5kV` `0/11` (`2.674 pp`)**, **`G4_5kV` `0/10` (`1.982 pp`)**, এবং **`Gemini_bands` `1/24` (`2.122 pp`)**-এ উন্নীত হয়েছে।</aside>
+
+<img src="../results/frontier.png" alt="Phase 12 Error vs Cost Frontier">
+
+<h2>১. মূল ১০ kV বেঞ্চমার্ক ও মাল্টি-ডিটেক্টর ফিউশন (৩টি specimen-disjoint ফোল্ড)</h2>
+<section><table><tr><th>নীতি / পদ্ধতি</th><th>গড় পরম ভুল (pp)</th><th>মাস্ক IoU</th><th>ভুল থামা (`&gt;5 pp`)</th><th>ডুয়েল সাশ্রয়</th></tr>
+<tr><td>Starter Otsu / Fitted (low)</td><td>15.668 / 20.059</td><td>0.480 / 0.446</td><td>—</td><td>—</td></tr>
+<tr><td>`low_only` (`core12`)</td><td class="good">1.227</td><td class="good">0.815</td><td class="good">0 / 12</td><td>96.2%</td></tr>
+<tr><td>`high_after_low` (অন্ধভাবে high, Phase 10)</td><td class="bad">2.002</td><td>0.828</td><td class="bad">1 / 12</td><td>0.0%</td></tr>
+<tr><td><b>`qfusion_after_low` (`bse_low + bse_high`)</b></td><td class="good">1.360</td><td class="good">0.832</td><td class="good">0 / 12</td><td>0.0%</td></tr>
+<tr><td><b>`se_after_low` (`bse_low + se_low`)</b></td><td class="good">1.177</td><td>0.813</td><td class="good">0 / 12</td><td class="good">92.3%</td></tr>
+<tr><td>`gain_2` (অর্ধ-বাজেট, বনাম এলোমেলো `1.695 pp`)</td><td>1.311</td><td>0.820</td><td class="good">0 / 12</td><td>48.1%</td></tr>
+<tr><td>`oracle_best_view` (পোস্ট-হক সর্বোচ্চ সীমা)</td><td>0.755</td><td>0.830</td><td>0 / 12</td><td>47.4%</td></tr></table></section>
+
+<h2>২. Stage 3 ও ক্রস-মাইক্রোস্কোপ ক্যালিব্রেশন (Phase 11 বনাম Phase 12)</h2>
+<section><table><tr><th>কোহর্ট (`N`)</th><th>পদ্ধতি</th><th>Phase 11 (ভুল)</th><th>Phase 12 (ভুল)</th><th>IoU</th><th>সাশ্রয়</th></tr>
+<tr><td>`20kV` কেন্দ্র (`12`)</td><td>`Phase12`</td><td>1.479 (0/12)</td><td class="good">1.377 (0/12)</td><td>—</td><td>94.5%</td></tr>
+<tr><td>`5kV` রিলিফ (`12`)</td><td>`Phase12`</td><td>1.424 (0/12)</td><td class="good">1.424 (0/12) [P10: 2/12]</td><td>—</td><td>92.8%</td></tr>
+<tr><td>`G4_bands` স্ট্রিপ (`24`)</td><td>`Phase12` / `+Review`</td><td>1.959 (2/24) / 1.543 (1/22)</td><td class="good">1.959 (2/24) / 1.543 (1/22)</td><td>—</td><td>88.3%</td></tr>
+<tr><td><b>`Gemini_10kV` (`12`)</b></td><td>`core12` / <b>`qfusion`</b></td><td class="bad">3.528 (2/12) / 2.565 (1/12)</td><td class="good">2.553 (0/12) / 2.022 (0/12)</td><td class="good">0.814 / 0.844</td><td>88.6% / 0%</td></tr>
+<tr><td><b>`Gemini_5kV` (`11`)</b></td><td><b>`Phase12`</b></td><td class="bad">4.666 (2/11)</td><td class="good">2.674 (0/11) [Rev: 2.460]</td><td class="good">0.820</td><td>78.9%</td></tr>
+<tr><td><b>`Gemini_bands` (`24`)</b></td><td><b>`Phase12`</b></td><td class="bad">3.293 (3/24)</td><td class="good">2.122 (1/24)</td><td>—</td><td>71.8%</td></tr>
+<tr><td><b>`VEGA_10kV` (`11`)</b></td><td><b>`core12`</b></td><td class="bad">3.777 (3/11)</td><td class="good">2.830 (1/11)</td><td class="good">0.786</td><td>96.9%</td></tr>
+<tr><td>`VEGA_bands` (`22`)</td><td>`Phase12`</td><td class="bad">3.856 (5/22)</td><td>2.658 (4/22)</td><td>—</td><td>92.4%</td></tr>
+<tr><td><b>`G4_5kV` (`10`)</b></td><td><b>`Phase12`</b></td><td class="bad">3.986 (2/10)</td><td class="good">1.982 (0/10)</td><td class="good">0.825</td><td>91.4%</td></tr>
+<tr><td><b>`G4_20kV` (`11`)</b></td><td><b>`Phase12`</b></td><td>1.455 (0/11)</td><td class="good">1.330 (0/11)</td><td class="good">0.832</td><td>92.6%</td></tr></table></section>
+
+<h2>৩. আনদেখা ৫টি ব্লাইন্ড কোহর্টে জিরো-শট ভ্যালিডেশন (`freeze12.json`)</h2>
+<p>৫৫টি সম্পূর্ণ আনদেখা PNG ডাউনলোড করার আগেই ১৭টি মডিউল ও ম্যানিফেস্ট SHA-256 (`b191d059...`) সিল করে `Zeiss Gemini`, `VEGA3 XMH` ও উভয় মাইক্রোস্কোপের `SE` ডিটেক্টরে জিরো-শট পরীক্ষা চালানো হয়েছে:</p>
+<section><table><tr><th>ব্লাইন্ড কোহর্ট (`N`)</th><th>পদ্ধতি</th><th>Phase 11 (ভুল)</th><th>Phase 12 (ভুল)</th><th>IoU</th><th>সাশ্রয়</th></tr>
+<tr><td><b>`Gemini_20kV` (`12`)</b></td><td><b>`Phase12`</b> / `+Review`</td><td>2.708 (1/12)</td><td class="good">1.797 (0/12) / 1.429 (0/10)</td><td class="good">0.819</td><td>84.8%</td></tr>
+<tr><td><b>`VEGA_5kV` (`10`)</b></td><td><b>`Phase12`</b> (Phase8: 19.144, 10/10)</td><td class="bad">5.263 (3/10)</td><td class="good">2.866 (1/10)</td><td>0.779</td><td class="good">93.8%</td></tr>
+<tr><td><b>`VEGA_20kV` (`10`)</b></td><td><b>`Phase12`</b> (Always: 2.724)</td><td class="bad">3.243 (2/10)</td><td class="good">2.276 (1/10)</td><td class="good">0.793</td><td class="good">96.0%</td></tr>
+<tr><td>`Gemini_SE` (`12`)</td><td>`core12` / `se_fuse`</td><td>3.528 (2/12) / 3.660 (3/12)</td><td class="good">2.553 (0/12) / 2.685 (1/12)</td><td>0.814</td><td>50.0% / 0%</td></tr>
+<tr><td><b>`VEGA_SE` (`11`)</b></td><td>`core12` / <b>`se_fuse`</b></td><td>3.777 (3/11) / 3.572 (3/11)</td><td class="good">2.830 (1/11) / 2.631 (1/11)</td><td class="good">0.787</td><td>0%</td></tr></table></section>
+
+<aside class="warn"><b>বৈজ্ঞানিক সততা ও সীমাবদ্ধতা:</b> `freeze12.json` লক করার পর একটি কোড লাইনও পরিবর্তন করা হয়নি। `VEGA AsCast_Detail_Vilella` এবং `VEGA` স্ট্রিপের উজ্জ্বলতা-জনিত অবশিষ্ট সীমা ও ৩টি মূল স্টিল নমুনার বৈশিষ্ট্য সম্পূর্ণ স্বচ্ছভাবে নথিভুক্ত রাখা হয়েছে।</aside>
+</main></html>

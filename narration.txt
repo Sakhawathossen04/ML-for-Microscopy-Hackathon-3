@@ -1,0 +1,17 @@
+Eutectic carbide area fraction in cast iron varies steeply across polished steel specimens. In Challenge 3.19 Phase 12, our system measures area fraction from one fast low-dwell scan and decides online via Replay when to stop, fuse another view, or flag for review.
+
+All evaluations hold out entire physical specimens cleanly across 48 recorded views. Spatial segmentation lifts binary pixel IoU from starter Otsu 0.48 to 0.815 on fast low BSE alone and 0.831 with quality-aware qfusion.
+
+Blindly switching to expensive high dwell raises mean error to 2.002 pp due to threshold collapse. Phase 12 inverse-variance qfusion eliminates failures at 1.360 pp, while polarity-calibrated SE complementarity hits 1.177 pp saving 92.3 percent dwell time.
+
+Diagnostic calibration uncovered why cross-microscope Vilella images drifted: global Otsu climbed into textured gray tails. Phase 12 anchors dispersed overview networks to local closing consensus, anchors smooth high-ambiguity details to lower thresholds, tightens the full-frame relief gate to 50, and adds strip support-ratio filtering.
+
+On Zeiss Gemini 10 kilovolt and 5 kilovolt, plus Helios G4 5 kilovolt, Phase 12 eliminates every remaining failure from Phase 11, dropping wrong stops to zero out of 12, 11, and 10 regions while lifting qfusion to zero errors across Gemini 10 kilovolt.
+
+Extending local-by-spread relief gating to strips alongside Vilella support-ratio matrix suppression cuts Zeiss Gemini strip failures from 3 down to 1 out of 24 at 2.122 pp MAE, while Helios G4 achieves 1.543 pp with Review.
+
+Without seeing labels or unrequested scans, Replay gain-ranking consistently beats equal-cost 20-seed random controls toward the post-hoc oracle ceiling.
+
+Before downloading 55 never-before-seen PNGs across Gemini 20 kilovolt, VEGA 5 and 20 kilovolt, and both SE detector cohorts, all 17 Phase 12 modules were SHA-256 sealed in freeze12.json and executed cleanly zero-shot.
+
+Open index.html for interactive TP, FP, FN inspection across 16 cohorts, read Summary.pdf, or run verify12.py and pytest to verify every cryptographic trace and pixel mask offline.

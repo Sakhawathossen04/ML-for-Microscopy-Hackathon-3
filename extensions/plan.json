@@ -1,0 +1,102 @@
+{
+  "plan": [
+    {
+      "roi": "AsCast_Detail_Nital",
+      "specimen": "AsCast",
+      "g4": 456,
+      "nano": 636,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "AsCast_Detail_Vilella",
+      "specimen": "AsCast",
+      "g4": 22,
+      "nano": 240,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "AsCast_Overview_Nital",
+      "specimen": "AsCast",
+      "g4": 450,
+      "nano": 630,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "AsCast_Overview_Vilella",
+      "specimen": "AsCast",
+      "g4": 16,
+      "nano": 234,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "Q980_0h_WC_Detail_Nital",
+      "specimen": "Q980_0h_WC",
+      "g4": 492,
+      "nano": 672,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "Q980_0h_WC_Detail_Vilella",
+      "specimen": "Q980_0h_WC",
+      "g4": 58,
+      "nano": 276,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "Q980_0h_WC_Overview_Nital",
+      "specimen": "Q980_0h_WC",
+      "g4": 486,
+      "nano": 666,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "Q980_0h_WC_Overview_Vilella",
+      "specimen": "Q980_0h_WC",
+      "g4": 52,
+      "nano": 270,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "Q980_9h_AC_Detail_Nital",
+      "specimen": "Q980_9h_AC",
+      "g4": 528,
+      "nano": 708,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "Q980_9h_AC_Detail_Vilella",
+      "specimen": "Q980_9h_AC",
+      "g4": 94,
+      "nano": 312,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "Q980_9h_AC_Overview_Nital",
+      "specimen": "Q980_9h_AC",
+      "g4": 522,
+      "nano": 702,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    },
+    {
+      "roi": "Q980_9h_AC_Overview_Vilella",
+      "specimen": "Q980_9h_AC",
+      "g4": 88,
+      "nano": 306,
+      "g4_low": 5e-07,
+      "g4_high": 1e-05
+    }
+  ],
+  "metadata_sha": "7552e4000aaf53011ae9f5922877a5e83286ef43abc4dd87c751a332761c9c24",
+  "design": "All 10kV G4 BSE low centre crops, shared labels. NanoLab left/right noncentral 464x1024 strips processed independently with reflection padding to square, scored on real pixels only. Same physical fields, descriptive stress tests."
+}

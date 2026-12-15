@@ -1,0 +1,6 @@
+{
+  "decision_sha256": "4b2e0afef83cc493073b408631aae0c3dea395530c7aa7c8e344cf80809f430c",
+  "threshold_pp": 5.0,
+  "split": "phase12_calibration",
+  "manifest": "blind_plan.json"
+}

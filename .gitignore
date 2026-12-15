@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.vercel/
+extensions/external/
+extensions/central.json
+media/page*.png
+media/audio*.wav
+media/sound.wav
+media/videocheck.jpg
+rerun/
+trial/
+notebook_run/
