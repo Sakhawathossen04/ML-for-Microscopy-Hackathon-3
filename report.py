@@ -653,7 +653,7 @@ def _build_html(data: dict) -> str:
         <p>All inference runs deterministically on CPU without GPU hardware, pretrained neural weights, or external API tokens. Verification scripts recompute metrics directly from raw masks and enforce byte-level SHA-256 seals on every decision log.</p>
         <p><strong>Public Links &amp; Offline Verification:</strong><br/>
         • <strong>Source Code:</strong> <a href="https://github.com/Sakhawathossen04/ML-for-Microscopy-Hackathon-3">github.com/Sakhawathossen04/ML-for-Microscopy-Hackathon-3</a><br/>
-        • <strong>Live Prototype:</strong> <a href="https://microscopy.vercel.app/">microscopy.vercel.app</a><br/>
+        • <strong>Prototype &amp; Video:</strong> <a href="https://microscopy.vercel.app/">microscopy.vercel.app</a> · <a href="https://www.youtube.com/watch?v=-x18WGGACUM">YouTube Pitch</a><br/>
         • <strong>Reproduce:</strong> <code>python run.py --out rerun &amp;&amp; python verify.py rerun</code> and <code>pytest tests/test_phase12.py -v</code> (12/12 pass).</p>
       </div>
     </div>

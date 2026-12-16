@@ -10,7 +10,7 @@
 - **`verify.py` & `verify12.py`**: Independent verification without `-O`, checking ZIP checksums, SHA-256 decision seals (`decisions.csv`, `trace12.csv`, `calib_trace12.csv`, `blind_trace12.csv`), specimen fold disjointness, dual wrong-stop denominators (`wrong/all`, `wrong/accepted`), equal-cost random controls, and raw PNG/Mask recomputations.
 - **`tests/test_phase12.py`**: 12 automated `pytest` unit and contract tests covering `Replay` budget & caching invariants, dimension & mask-area consistency across `(320, 464, 1024)`, SE polarity inversion, SHA seal integrity, `/50` and `/72` relief gates, `support/tone` suppression, `decide12` lazy acquisition & abstention, metadata poisoning immunity, and specimen macro-averaging.
 - **`export.py`, `index.html`, `replay.js`**: Builds the static interactive dashboard (`replay_data.js`) with Contrast + `TP/FP/FN` overlays across all 17 cohorts, interactive Error–Cost Frontier SVG, comparison scorecard, per-specimen table, and 1-click CSV export.
-- **`report.py` & `media/movie.py`**: Renders the 4-page dynamic vector `Summary.pdf` + `results/frontier.png` via Matplotlib (`PdfPages`) and the 9-chapter `Project.mp4` (`187.9s`) + `captions.srt` + `narration.txt` via Windows SAPI (`media/voice.ps1`) and `PyAV`.
+- **`report.py` & `media/movie.py`**: Renders the 2-page academic `Summary.pdf` + `results/frontier.png` (and `Project.mp4` (`187.9s`) + `captions.srt` + `narration.txt` via Windows SAPI `media/voice.ps1` and `PyAV`).
 
 ## Standard Verification Commands
 

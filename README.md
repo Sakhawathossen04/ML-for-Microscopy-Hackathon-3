@@ -3,16 +3,25 @@
 
 **Research question.** When does acquiring an auxiliary SEM detector view (`SE`), higher dwell scan (`bse_high`), or shared `10 kV` centre anchor justify its acquisition cost for measuring 2D eutectic-carbide area fraction in high-chromium cast iron across different microscopes and accelerating voltages?
 
-Our system (`Cou_BlackForest`) combines unsupervised pixel-level carbide segmentation (`0.815 IoU` on low BSE), quality-aware multi-dwell fusion (`qfusion`, `0.831 IoU`), polarity-calibrated secondary-electron boundary refinement (`SE Fuse`), physics-grounded cross-microscope contrast & relief stabilization, calibrated `REVIEW` abstention, and SHA-256 preregistered zero-shot blind validation across four distinct SEM instruments (`Helios NanoLab`, `Helios G4 PFIB CXe`, `Zeiss Gemini`, `VEGA3 XMH`).
+Our system (**Team Cou_BlackForest**) combines unsupervised pixel-level carbide segmentation (`0.815 IoU` on low BSE), quality-aware multi-dwell fusion (`qfusion`, `0.831 IoU`), polarity-calibrated secondary-electron boundary refinement (`SE Fuse`), physics-grounded cross-microscope contrast & relief stabilization, calibrated `REVIEW` abstention, and SHA-256 preregistered zero-shot blind validation across four distinct SEM instruments (`Helios NanoLab`, `Helios G4 PFIB CXe`, `Zeiss Gemini`, `VEGA3 XMH`).
 
 ---
 
-### Quick Start (Judges & Reviewers)
+### Live Links & Submission Deliverables
 
-1. **Interactive Web Prototype**: Extract `319_Phase12_Submission.zip` (or open our GitHub/Vercel prototype) and open **`index.html`** in any modern browser — 100% offline, zero server required. Explore all 17 cohorts, inspect `TP/FP/FN` segmentation overlays, view the interactive Error–Cost–Coverage frontier, and export per-ROI decision logs.
-2. **Executive Report & Video Presentation**: Read **`Summary.pdf`** (4-page vector report dynamically rendered from verified CSV/JSON traces), watch **`Project.mp4`** (with synchronized `captions.srt` & `narration.txt`), or run **`START.ipynb`**.
-3. **Bangla Overview**: See **`বাংলা.txt`** and **`extensions/report_bn.html`**. Technical execution map: **`HANDOFF.md`**.
-4. **GitHub Repository**: [`Sakhawathossen04/ML-for-Microscopy-Hackathon-3`](https://github.com/Sakhawathossen04/ML-for-Microscopy-Hackathon-3).
+| Resource | Direct Link / File |
+| :--- | :--- |
+| **Live Interactive Web Prototype (Vercel)** | https://microscopy.vercel.app/ |
+| **YouTube Video Pitch** | https://www.youtube.com/watch?v=-x18WGGACUM |
+| **Executive Technical Brief (2-Page PDF)** | [`Summary.pdf`](Summary.pdf) · Live: https://microscopy.vercel.app/Summary.pdf |
+| **GitHub Repository (Open Source)** | https://github.com/Sakhawathossen04/ML-for-Microscopy-Hackathon-3 |
+| **Offline Demo Video & Captions** | [`Project.mp4`](Project.mp4) (`captions.srt`, `narration.txt`) · Live: https://microscopy.vercel.app/Project.mp4 |
+| **Bangla Summary & Web Brief** | [`বাংলা.txt`](বাংলা.txt) & [`extensions/report_bn.html`](extensions/report_bn.html) · Live: https://microscopy.vercel.app/extensions/report_bn.html |
+| **Interactive Notebook & Execution Map** | [`START.ipynb`](START.ipynb) & [`HANDOFF.md`](HANDOFF.md) |
+
+> **Offline Judge Quick Start:** Extract `319_Phase12_Submission.zip` (or clone this repo) and open [`index.html`](index.html) directly in any modern browser — 100% offline, zero server required. Explore all 17 cohorts, inspect `TP/FP/FN` segmentation overlays, view the interactive Error–Cost–Coverage frontier, and export per-ROI CSV decision logs.
+
+---
 
 ### Reproduce & Verify Offline
 
